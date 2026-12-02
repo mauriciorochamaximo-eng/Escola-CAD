@@ -29,7 +29,7 @@ jobs:
 
       - name: Extrair projeto Android
         run: |
-          unzip -o CAD_Escola_Android_v0.6.zip -d android
+          unzip -o CAD_Escola_Android_v0.7.zip -d android
           test -s android/app/src/main/assets/index.html
           test -f android/app/build.gradle
 
@@ -40,12 +40,12 @@ jobs:
       - name: Verificar APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/CAD-Escola-v0.6.apk
-          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/CAD-Escola-v0.6.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/CAD-Escola-v0.7.apk
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose dist/CAD-Escola-v0.7.apk
 
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: CAD-Escola-v0.6-APK
-          path: dist/CAD-Escola-v0.6.apk
+          name: CAD-Escola-v0.7-APK
+          path: dist/CAD-Escola-v0.7.apk
           if-no-files-found: error
